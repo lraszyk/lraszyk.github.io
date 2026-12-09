@@ -91,3 +91,7 @@ carousels:
   - images: 
     - image: img/portfolio/marshall1.jpg
     - image: img/portfolio/marshall2.jpg
+  - images: 
+    - image: img/portfolio/chainreaction1.jpg
+    - image: img/portfolio/chainreaction2.jpg
+    - image: img/portfolio/chainreaction4.jpg
