@@ -1,3 +1,133 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Łukasz Raszyk · Senior Unity &amp; .NET Developer</title>
+  <meta name="description" content="Łukasz Raszyk: Senior Unity &amp; .NET Developer, Lead Engineer and CTO with 15+ years of software projects across mobile, PC, VR, backend and tooling, now building AI-backed development pipelines.">
+  <meta name="author" content="Łukasz Raszyk">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:title" content="Łukasz Raszyk · Senior Unity &amp; .NET Developer">
+  <meta property="og:description" content="15+ years building software, from games and VR training to backends, tools and AI pipelines.">
+  <meta property="og:image" content="/img/chainreaction1.jpg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top">ŁR<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="toggle-3d" type="button" title="Switch to the lighter 2D view">2D</button>
+      <a class="btn btn-small" href="/LukaszRaszykCV.pdf" download>CV</a>
+    </div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <div class="hud" aria-hidden="true">
+    <span class="hud-index">01</span><span class="hud-sep">/</span><span class="hud-total">10</span>
+    <span class="hud-name"></span>
+  </div>
+
+  <main id="top">
+    <section class="section hero" data-cam="hero">
+      <div class="panel panel-clear">
+        <p class="eyebrow">Senior Unity &amp; .NET Developer · 15+ years</p>
+        <h1>Łukasz <span class="accent">Raszyk</span></h1>
+        <p class="lead">Lead Engineer and CTO. I design and build software end to end: Unity clients, .NET and cloud backends, multiplayer, tooling and the AI-backed pipelines that let small teams ship big.</p>
+        <div class="actions">
+          <a class="btn" href="#work">Explore my work</a>
+          <a class="btn btn-ghost" href="/LukaszRaszykCV.pdf" download>Download CV</a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to About"><span></span>Scroll</a>
+    </section>
+
+    <section class="section" id="about" data-cam="about">
+      <div class="panel">
+        <p class="eyebrow">About</p>
+        <h2>Building great software and the systems that power it</h2>
+        <p>Starting as a Unity Developer, I grew into a Team Lead and then CTO, leading high-performing teams across mobile, PC and VR, from games and VR training simulators to backend services, internal frameworks and developer tooling. My focus is multiplayer systems, cross-platform performance and efficient pipelines, with technical strategy aligned to creative and business goals.</p>
+        <p>Today I combine that experience with deep, daily use of AI: agentic coding with Claude Code and Codex tied to Jira and code review, AI asset generation that turns concepts into game-ready models, and autonomous AI playtesting wired into CI, with the review gates that keep it at production quality.</p>
+        <ul class="achievements" id="achievements"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="experience" data-cam="experience">
+      <div class="panel">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I've led</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section id="work" class="work">
+      <div class="section section-intro" data-cam="work">
+        <div class="panel panel-clear">
+          <p class="eyebrow">Selected work</p>
+          <h2>Ten projects, one corridor</h2>
+          <p>Keep scrolling to walk through the projects, newest first. Click a screen or a card for details and more screenshots.</p>
+        </div>
+      </div>
+      <div id="projects"></div>
+    </section>
+
+    <section class="section" id="skills" data-cam="skills">
+      <div class="panel">
+        <p class="eyebrow">Toolbox</p>
+        <h2>What I work with</h2>
+        <div id="skills-list"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" data-cam="contact">
+      <div class="panel panel-clear">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's build something</h2>
+        <p class="lead">Open to lead, CTO and senior Unity roles. The CV has the full story.</p>
+        <div class="actions">
+          <a class="btn" href="/LukaszRaszykCV.pdf" download>Download CV (PDF)</a>
+          <a class="btn btn-ghost" id="mail-link" href="#">Email me</a>
+        </div>
+        <ul class="socials" id="socials"></ul>
+        <p class="footnote">© <span id="year"></span> Łukasz Raszyk</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <div class="modal-media">
+      <img id="modal-img" alt="">
+      <button class="nav-btn prev" type="button" aria-label="Previous screenshot">‹</button>
+      <button class="nav-btn next" type="button" aria-label="Next screenshot">›</button>
+      <div class="dots" id="modal-dots"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-main">
+        <p class="eyebrow" id="modal-meta"></p>
+        <h3 id="modal-title"></h3>
+        <dl class="facts" id="modal-facts"></dl>
+        <p id="modal-desc"></p>
+      </div>
+      <div class="modal-resp">
+        <h4>Responsibilities</h4>
+        <ul class="details" id="modal-details"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript. The CV is at <a href="/LukaszRaszykCV.pdf">LukaszRaszykCV.pdf</a>.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

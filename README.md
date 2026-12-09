@@ -1,32 +1,23 @@
-Freelancer Jekyll theme  
-=========================
+# Portfolio 3D
 
-Jekyll theme based on [Freelancer bootstrap theme ](http://startbootstrap.com/template-overviews/freelancer/)
+Source of [raszyk.dev](https://raszyk.dev): a scroll-driven walk past the projects in a Three.js scene.
+The previous Jekyll site is kept on the `legacy-jekyll-site` branch.
 
-## How to use
- - Place a image in `/img/portfolio/`
- - Replace `your-email@domain.com` in `_config.yml` with your email address. Refer to [formspree](http://formspree.io/) for more information.
- - Create posts to display your projects. Use the follow as an example:
-```txt
----
-layout: default
-modal-id: 1
-date: 2020-01-18
-img: cabin.png
-alt: image-alt
-project-date: January 2020
-client: The Client
-category: Web Development
-description: The description of the project
+Pushing to `main` builds and deploys the site with GitHub Actions (`.github/workflows/deploy.yml`).
+GitHub Pages must use **GitHub Actions** as its source (Settings → Pages → Build and deployment).
+`public/CNAME` keeps the custom domain.
 
----
+```
+npm install
+npm run dev       # http://localhost:5180
+npm run build     # static site in dist/
 ```
 
-## Demo
-View this jekyll theme in action [here](https://jeromelachaud.com/freelancer-theme)
+- `src/data.js` – all text: profile, experience, skills, projects (newest first).
+- `src/scene.js` – Three.js scene; loaded lazily, so the 2D page works without it.
+- `src/main.js` – renders the content, maps scroll to camera keyframes, project modal.
+- `public/` – screenshots, CV PDF, favicons.
 
-## Screenshot
-![screenshot](https://raw.githubusercontent.com/jeromelachaud/freelancer-theme/master/screenshot.png)
-
----------
-For more details, read the [documentation](http://jekyllrb.com/)
+2D fallback: used automatically when WebGL2 is missing, via the 3D/2D toggle in the nav
+(remembered), or with `?lite` in the URL. Reduced-motion users get a still scene.
+On slow devices the scene drops resolution and particles after the first two seconds.
